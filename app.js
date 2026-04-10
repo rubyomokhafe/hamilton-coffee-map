@@ -220,3 +220,50 @@ function setupGeolocation() {
     }
   });
 }
+
+// Set up add café form with geocoding
+function setupAddCafeForm() {
+  document.getElementById('addCafeForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('cafeName').value;
+    const address = document.getElementById('cafeAddress').value;
+    const category = document.getElementById('cafeCategory').value;
+    const hours = document.getElementById('cafeHours').value;
+    
+    // Use Google Geocoding API
+    const geocoder = new google.maps.Geocoder();
+    
+    geocoder.geocode({ address: address + ", Hamilton, Ontario" }, function(results, status) {
+      if (status === 'OK') {
+        const location = results[0].geometry.location;
+        
+        const newCafe = {
+          NAME: name,
+          ADDRESS: address,
+          LATITUDE: location.lat(),
+          LONGITUDE: location.lng(),
+          CATEGORY: category,
+          HOURS: hours || 'Hours not provided'
+        };
+        
+        // Add to array
+        cafes.push(newCafe);
+        
+        // Create marker
+        createMarker(newCafe, cafes.length - 1);
+        
+        // Reset form
+        document.getElementById('addCafeForm').reset();
+        
+        // Pan to new location
+        map.panTo(location);
+        map.setZoom(16);
+        
+        alert('Café added successfully!');
+      } else {
+        alert('Could not find address. Please check and try again.\n\nError: ' + status);
+      }
+    });
+  });
+}
