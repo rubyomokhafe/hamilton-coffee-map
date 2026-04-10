@@ -83,3 +83,45 @@ function createMarker(cafe, index) {
   // Add to markers array
   markers.push(marker);
 }
+// Show infowindow with café details and directions button
+function showCafeInfo(marker) {
+  const cafe = marker.cafeInfo;
+  
+  const content = `
+    <div style="padding: 10px; max-width: 250px;">
+      <h5 style="margin-bottom: 10px;">${cafe.NAME}</h5>
+      <p style="margin: 5px 0;"><strong>Address:</strong><br>${cafe.ADDRESS}</p>
+      <p style="margin: 5px 0;"><strong>Category:</strong> ${cafe.CATEGORY}</p>
+      <p style="margin: 5px 0;"><strong>Hours:</strong> ${cafe.HOURS || 'N/A'}</p>
+      <button onclick="getDirectionsTo(${cafe.LATITUDE}, ${cafe.LONGITUDE})" 
+              style="margin-top: 10px; padding: 8px 15px; background: #0d6efd; color: white; border: none; border-radius: 4px; cursor: pointer;">
+        Get Directions
+      </button>
+    </div>
+  `;
+  
+  infoWindow.setContent(content);
+  infoWindow.open(map, marker);
+}
+
+// Get directions from user location to café
+function getDirectionsTo(lat, lng) {
+  if (!userMarker) {
+    alert("Please enable your location first!\n\nClick the 'Show My Location' button.");
+    return;
+  }
+  
+  const request = {
+    origin: userMarker.position,
+    destination: { lat: lat, lng: lng },
+    travelMode: google.maps.TravelMode.DRIVING
+  };
+  
+  directionsService.route(request, function(result, status) {
+    if (status === 'OK') {
+      directionsRenderer.setDirections(result);
+    } else {
+      alert('Could not get directions: ' + status);
+    }
+  });
+}
