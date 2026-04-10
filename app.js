@@ -130,27 +130,27 @@ function getDirectionsTo(lat, lng) {
 function setupFilters() {
   document.getElementById('allBtn').addEventListener('click', () => {
     filterByCategory('all');
-    setActiveButton('allBtn');
+    // REMOVED: setActiveButton('allBtn');
   });
   
   document.getElementById('coffeeBtn').addEventListener('click', () => {
     filterByCategory('Coffee Shop');
-    setActiveButton('coffeeBtn');
+    // REMOVED: setActiveButton('coffeeBtn');
   });
   
   document.getElementById('specialtyBtn').addEventListener('click', () => {
     filterByCategory('Specialty Coffee');
-    setActiveButton('specialtyBtn');
+    // REMOVED: setActiveButton('specialtyBtn');
   });
   
   document.getElementById('chainBtn').addEventListener('click', () => {
     filterByCategory('Chain Café');
-    setActiveButton('chainBtn');
+    // REMOVED: setActiveButton('chainBtn');
   });
   
   document.getElementById('eateryBtn').addEventListener('click', () => {
     filterByCategory('Café & Eatery');
-    setActiveButton('eateryBtn');
+    // REMOVED: setActiveButton('eateryBtn');
   });
 }
 
