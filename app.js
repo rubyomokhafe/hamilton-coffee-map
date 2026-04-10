@@ -257,8 +257,8 @@ function setupAddCafeForm() {
         document.getElementById('addCafeForm').reset();  // FIXED
         
         // Pan to new location
-        map.panTo(location);
-        map.setZoom(16);
+        // map.panTo(location);  // BUG: Doesn't center on new cafe
+        // map.setZoom(16);
         
         alert('Café added successfully!');
       } else {
