@@ -125,3 +125,55 @@ function getDirectionsTo(lat, lng) {
     }
   });
 }
+
+// Set up filter button listeners
+function setupFilters() {
+  document.getElementById('allBtn').addEventListener('click', () => {
+    filterByCategory('all');
+    setActiveButton('allBtn');
+  });
+  
+  document.getElementById('coffeeBtn').addEventListener('click', () => {
+    filterByCategory('Coffee Shop');
+    setActiveButton('coffeeBtn');
+  });
+  
+  document.getElementById('specialtyBtn').addEventListener('click', () => {
+    filterByCategory('Specialty Coffee');
+    setActiveButton('specialtyBtn');
+  });
+  
+  document.getElementById('chainBtn').addEventListener('click', () => {
+    filterByCategory('Chain Café');
+    setActiveButton('chainBtn');
+  });
+  
+  document.getElementById('eateryBtn').addEventListener('click', () => {
+    filterByCategory('Café & Eatery');
+    setActiveButton('eateryBtn');
+  });
+}
+
+// Filter markers by category
+function filterByCategory(category) {
+  markers.forEach(marker => {
+    if (category === 'all' || marker.cafeInfo.CATEGORY === category) {
+      marker.map = map; // Show marker
+    } else {
+      marker.map = null; // Hide marker
+    }
+  });
+}
+
+// Update active button styling
+function setActiveButton(activeId) {
+  const buttons = ['allBtn', 'coffeeBtn', 'specialtyBtn', 'chainBtn', 'eateryBtn'];
+  buttons.forEach(id => {
+    const btn = document.getElementById(id);
+    if (id === activeId) {
+      btn.className = 'btn btn-primary';
+    } else {
+      btn.className = 'btn btn-outline-secondary';
+    }
+  });
+}
