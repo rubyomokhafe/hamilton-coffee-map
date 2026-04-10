@@ -177,3 +177,46 @@ function setActiveButton(activeId) {
     }
   });
 }
+
+// Set up geolocation button
+function setupGeolocation() {
+  document.getElementById('geolocateBtn').addEventListener('click', function() {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const userPos = {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude
+          };
+          
+          // Remove previous user marker
+          if (userMarker) {
+            userMarker.map = null;
+          }
+          
+          // Create special blue marker for user
+          const userIcon = document.createElement("img");
+          userIcon.src = "http://maps.google.com/mapfiles/kml/paddle/blu-circle.png";
+          
+          userMarker = new google.maps.marker.AdvancedMarkerElement({
+            map: map,
+            position: userPos,
+            title: "You are here",
+            content: userIcon
+          });
+          
+          // Center map on user
+          map.setCenter(userPos);
+          map.setZoom(14);
+          
+          alert("Location found!");
+        },
+        () => {
+          alert("Geolocation failed. Please enable location services.");
+        }
+      );
+    } else {
+      alert("Your browser doesn't support geolocation.");
+    }
+  });
+}
