@@ -106,6 +106,10 @@ function showCafeInfo(marker) {
 
 // Get directions from user location to café
 function getDirectionsTo(lat, lng) {
+
+  // BUG: Should clear previous directions first
+  // directionsRenderer.setDirections({routes: []});
+  
   if (!userMarker) {
     alert("Please enable your location first!\n\nClick the 'Show My Location' button.");
     return;
