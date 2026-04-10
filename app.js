@@ -13,7 +13,7 @@ function initMap() {
   map = new google.maps.Map(document.getElementById("map"), {
     center: { lat: 43.2557, lng: -79.8711 },
     zoom: 13,
-    mapId: "DEMO_MAP_ID"
+    mapId: "8c7a3d2b22a58df06db5c880"
   });
   
   // Create  single reusable infowindow
