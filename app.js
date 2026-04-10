@@ -254,7 +254,7 @@ function setupAddCafeForm() {
         createMarker(newCafe, cafes.length - 1);
         
         // Reset form
-        document.getElementById('addCafeForm').reset();
+        // document.getElementById('addCafeForm').reset();  // BUG: Forgot to reset
         
         // Pan to new location
         map.panTo(location);
